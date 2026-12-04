@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v6.1.0
+        uses: actions/checkout@v7.0.1
 
       # xvfb because OpenSCAD still wants a display to initialise, even for a
       # headless CGAL render that never draws anything.
@@ -89,7 +89,7 @@ jobs:
       # for the joint; they stay in the workflow artifact for iterating.
       - name: Attach the STL to the Release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: stl/pi3-oled-case.stl
           fail_on_unmatched_files: true
